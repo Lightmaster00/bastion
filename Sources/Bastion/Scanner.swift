@@ -4,8 +4,8 @@ import Security
 
 // MARK: - Code signatures
 
-struct SignatureInfo: Equatable {
-    enum Status: Equatable { case apple, developerID, appStore, adHoc, unsigned, invalid }
+struct SignatureInfo: Hashable {
+    enum Status: Hashable { case apple, developerID, appStore, adHoc, unsigned, invalid }
     let status: Status
     let teamID: String?
     let signer: String?
