@@ -79,12 +79,6 @@ enum LoginItem {
     }
 }
 
-enum Bytes {
-    static func format(_ n: Int64) -> String {
-        ByteCountFormatter.string(fromByteCount: n, countStyle: .file)
-    }
-}
-
 /// Runs command-line tools.
 enum Shell {
     /// Runs a tool and returns its output (nil if it failed to start).
@@ -101,36 +95,4 @@ enum Shell {
         return String(decoding: data, as: UTF8.self)
     }
 
-    /// Runs a shell command as administrator (macOS asks for the password). Returns an error message or nil.
-    @MainActor
-    static func runAsAdmin(_ command: String) -> String? {
-        let escaped = command.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
-        let source = "do shell script \"\(escaped)\" with administrator privileges"
-        var error: NSDictionary?
-        NSAppleScript(source: source)?.executeAndReturnError(&error)
-        if let error, (error[NSAppleScript.errorNumber] as? Int) != -128 {
-            return error[NSAppleScript.errorMessage] as? String ?? "Error"
-        }
-        return nil
-    }
-}
-
-/// Size of a file or folder on disk.
-enum DiskSize {
-    static func of(_ url: URL) -> Int64 {
-        let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .isDirectoryKey]
-        guard let values = try? url.resourceValues(forKeys: keys) else { return 0 }
-        if values.isDirectory != true {
-            return Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
-        }
-        var total: Int64 = 0
-        if let walker = FileManager.default.enumerator(at: url, includingPropertiesForKeys: Array(keys), options: [], errorHandler: { _, _ in true }) {
-            for case let file as URL in walker {
-                if let v = try? file.resourceValues(forKeys: keys), v.isDirectory != true {
-                    total += Int64(v.totalFileAllocatedSize ?? v.fileAllocatedSize ?? 0)
-                }
-            }
-        }
-        return total
-    }
 }

@@ -51,8 +51,6 @@ final class BastionModel: ObservableObject {
 
     private var bag = Set<AnyCancellable>()
 
-    var isProtected: Bool { detections.isEmpty && prefs.monitorLaunchItems }
-
     // MARK: Malware scan
 
     func scan(_ scope: ScanScope) {
