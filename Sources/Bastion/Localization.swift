@@ -67,6 +67,23 @@ enum S {
     static var navNetwork: String { tr("Network", "Réseau", "Red", "Netzwerk", "ネットワーク") }
     static var navOverview: String { tr("Overview", "Vue d'ensemble", "Resumen", "Übersicht", "概要") }
     static var navQuarantine: String { tr("Quarantine", "Quarantaine", "Cuarentena", "Quarantäne", "隔離") }
+    static var scheduleHeader: String { tr("Scheduled scan", "Analyse programmée", "Análisis programado", "Geplanter Scan", "定期スキャン") }
+    static var scheduleOff: String { tr("Off", "Désactivée", "Desactivado", "Aus", "オフ") }
+    static var scheduleDaily: String { tr("Every day", "Tous les jours", "Cada día", "Täglich", "毎日") }
+    static var scheduleWeekly: String { tr("Every Monday", "Tous les lundis", "Cada lunes", "Jeden Montag", "毎週月曜") }
+    static var scheduleHour: String { tr("At", "À", "A las", "Um", "時刻") }
+    static var scheduleFull: String { tr("Full scan (slower)", "Analyse complète (plus longue)", "Análisis completo (más lento)", "Vollständiger Scan (langsamer)", "フルスキャン（時間がかかります）") }
+    static var scheduleNote: String { tr("Runs while Bastion is open; a scan missed while the Mac slept runs when it wakes. You're notified if something is found.", "Se lance quand Bastion est ouvert ; une analyse manquée pendant la veille se fait au réveil. Vous êtes prévenu si quelque chose est trouvé.", "Se ejecuta con Bastion abierto; uno perdido en reposo se hace al despertar. Te avisa si encuentra algo.", "Läuft, solange Bastion offen ist; ein verpasster Scan folgt nach dem Ruhezustand. Funde werden gemeldet.", "Bastion の起動中に実行し、スリープ中に逃した分は復帰時に行います。検出時に通知します。") }
+    static var reportExport: String { tr("Report", "Rapport", "Informe", "Bericht", "レポート") }
+    static var reportPDF: String { tr("Export as PDF…", "Exporter en PDF…", "Exportar como PDF…", "Als PDF exportieren …", "PDF で書き出す…") }
+    static var reportJSON: String { tr("Export as JSON…", "Exporter en JSON…", "Exportar como JSON…", "Als JSON exportieren …", "JSON で書き出す…") }
+    static var reportTitle: String { tr("Bastion security report", "Rapport de sécurité Bastion", "Informe de seguridad de Bastion", "Bastion-Sicherheitsbericht", "Bastion セキュリティレポート") }
+    static func reportLastScan(_ d: String) -> String { tr("Last scan: \(d)", "Dernière analyse : \(d)", "Último análisis: \(d)", "Letzter Scan: \(d)", "前回のスキャン：\(d)") }
+    static var reportNoScan: String { tr("No scan yet", "Pas encore d'analyse", "Aún sin análisis", "Noch kein Scan", "スキャン未実施") }
+    static func reportFindings(_ n: Int) -> String { tr("Detections: \(n)", "Détections : \(n)", "Detecciones: \(n)", "Funde: \(n)", "検出：\(n)") }
+    static var reportChecks: String { tr("Security check", "Vérification de sécurité", "Comprobación de seguridad", "Sicherheitsprüfung", "セキュリティチェック") }
+    static var reportQuarantine: String { tr("Quarantine", "Quarantaine", "Cuarentena", "Quarantäne", "隔離") }
+    static var reportFailed: String { tr("The report could not be saved", "Le rapport n'a pas pu être enregistré", "No se pudo guardar el informe", "Der Bericht konnte nicht gesichert werden", "レポートを保存できませんでした") }
     static var navScan: String { tr("Malware Scan", "Analyse antimalware", "Análisis de malware", "Malware-Scan", "マルウェアスキャン") }
     static var navSecurity: String { tr("Security Check", "Contrôle de sécurité", "Revisión de seguridad", "Sicherheitscheck", "セキュリティチェック") }
     static var navStartup: String { tr("Startup Items", "Démarrage", "Inicio", "Autostart", "自動起動") }

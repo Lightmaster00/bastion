@@ -201,6 +201,12 @@ struct ScanView: View {
                         Button(S.quickScan) { model.scan(.quick) }.buttonStyle(.borderedProminent)
                         Button(S.fullScan) { model.scan(.full) }
                         Button(S.scanFolder) { chooseFolder() }
+                        Menu {
+                            Button(S.reportPDF) { Task { await model.loadChecks(); model.exportReport(as: .pdf) } }
+                            Button(S.reportJSON) { Task { await model.loadChecks(); model.exportReport(as: .json) } }
+                        } label: { Label(S.reportExport, systemImage: "square.and.arrow.up") }
+                        .fixedSize()
+                        .disabled(model.lastScan == nil)
                     }
                 }
             }
@@ -489,6 +495,21 @@ struct SettingsView: View {
             Toggle(S.showMenuBar, isOn: $showMenuBar)
             Toggle(S.monitorToggle, isOn: $prefs.monitorLaunchItems).onChange(of: prefs.monitorLaunchItems) { _, _ in model.startMonitoring() }
             Toggle(S.networkToggle, isOn: $prefs.networkAlerts)
+            Section(S.scheduleHeader) {
+                Picker(S.scheduleHeader, selection: $prefs.scheduledScan) {
+                    Text(S.scheduleOff).tag(ScanSchedule.off)
+                    Text(S.scheduleDaily).tag(ScanSchedule.daily)
+                    Text(S.scheduleWeekly).tag(ScanSchedule.weekly)
+                }
+                .labelsHidden()
+                if prefs.scheduledScan != .off {
+                    Picker(S.scheduleHour, selection: $prefs.scheduledHour) {
+                        ForEach(0..<24, id: \.self) { h in Text(String(format: "%02d:00", h)).tag(h) }
+                    }
+                    Toggle(S.scheduleFull, isOn: $prefs.scheduledFull)
+                }
+                Text(S.scheduleNote).font(.callout).foregroundStyle(.secondary)
+            }
             Section("VirusTotal") {
                 SecureField(S.vtKey, text: $apiKey).onSubmit { Keychain.write("virustotal", apiKey) }
                 HStack {
