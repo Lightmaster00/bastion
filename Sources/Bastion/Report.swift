@@ -10,11 +10,12 @@ enum ScanSchedule: String, CaseIterable, Identifiable {
     /// Due when the latest slot (today's hour, or that hour on Monday for weekly) has passed since the last scan.
     func isDue(lastScan: Date?, now: Date, hour: Int, calendar: Calendar = .current) -> Bool {
         guard self != .off else { return false }
+        // Searching back from just after now counts a slot that is exactly now.
         var c = DateComponents()
         c.hour = hour
         c.minute = 0
         if self == .weekly { c.weekday = 2 }
-        guard let slot = calendar.nextDate(after: now, matching: c, matchingPolicy: .nextTime, direction: .backward) else { return false }
+        guard let slot = calendar.nextDate(after: now.addingTimeInterval(1), matching: c, matchingPolicy: .nextTime, direction: .backward) else { return false }
         return (lastScan ?? .distantPast) < slot
     }
 }
