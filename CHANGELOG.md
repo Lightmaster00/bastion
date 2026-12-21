@@ -3,6 +3,13 @@
 All notable changes to Bastion are listed here. Versions follow `CFBundleShortVersionString`
 in `Resources/Info.plist`.
 
+
+## Unreleased
+
+- New: **scheduled scan** (Settings). A quick or full scan every day or every Monday at the hour you
+  choose; one missed while the Mac slept runs when it wakes, and you're notified of any detection.
+- New: **scan report** (Malware Scan › Report). Export the last scan — detections with their
+  SHA-256, the security check and the quarantine — as a PDF to read or a JSON file for tools.
 ## [Unreleased]
 
 ### Changed

@@ -38,11 +38,15 @@ final class BastionModel: ObservableObject {
     private var knownLaunchItems = Set<String>()
     private var knownConnectors = Set<String>()
     private var networkTimer: Timer?
+    private var scheduleTimer: Timer?
     private var alertPanel: AlertPanelController?
 
     init() {
         alertPanel = AlertPanelController(model: self)
         startMonitoring()
+        scheduleTimer = Timer.scheduledTimer(withTimeInterval: 10 * 60, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.runScheduledScan() }
+        }
         prefs.$networkAlerts.sink { [weak self] _ in DispatchQueue.main.async { self?.startNetworkWatch() } }.store(in: &bag)
         if Bundle.main.bundleURL.pathExtension == "app" {
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
@@ -95,6 +99,12 @@ final class BastionModel: ObservableObject {
                 }
             }
         }
+    }
+
+    /// The scan of the schedule, when its time has come (a Mac asleep then catches up). Detections are notified as usual.
+    func runScheduledScan() {
+        guard !scanning, prefs.scheduledScan.isDue(lastScan: lastScan, now: Date(), hour: prefs.scheduledHour) else { return }
+        scan(prefs.scheduledFull ? .full : .quick)
     }
 
     nonisolated(unsafe) private var _stop = false
